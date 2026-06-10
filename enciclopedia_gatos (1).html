@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Enciclopedia Felina · Mundo Felino AR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#08080f;
+  --bg2:#0f0f1a;
+  --bg3:#161625;
+  --card:#12121e;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --accent:#e8c87a;
+  --accent2:#7eb8f7;
+  --accent3:#a78bfa;
+  --text:#ece8f5;
+  --muted:#7a7a9a;
+  --muted2:#b0adc5;
+  --radius:14px;
+  --radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Jost',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:52px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.25rem;
+  background:rgba(8,8,15,0.88);
+  backdrop-filter:blur(14px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;letter-spacing:0.02em;
+  color:var(--text);display:flex;align-items:center;gap:7px;
+}
+.nav-logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{
+  font-size:12px;color:var(--muted);text-decoration:none;
+  padding:5px 11px;border-radius:100px;
+  transition:color .2s,background .2s;
+}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-badge{
+  font-size:10px;padding:3px 10px;border-radius:100px;
+  background:rgba(232,200,122,0.12);border:0.5px solid rgba(232,200,122,0.3);
+  color:var(--accent);letter-spacing:0.06em;white-space:nowrap;
+}
+/* Ocultar links en móvil, mostrar hamburger */
+.nav-menu-btn{
+  display:none;
+  background:none;border:none;cursor:pointer;
+  color:var(--muted2);font-size:22px;padding:4px;
+}
+/* Drawer móvil */
+.mobile-drawer{
+  display:none;
+  position:fixed;top:52px;left:0;right:0;z-index:199;
+  background:rgba(8,8,15,0.97);
+  border-bottom:0.5px solid var(--border);
+  padding:1rem 1.25rem;
+  flex-direction:column;gap:4px;
+}
+.mobile-drawer a{
+  font-size:15px;color:var(--muted2);text-decoration:none;
+  padding:10px 12px;border-radius:var(--radius-sm);
+  display:block;transition:background .2s,color .2s;
+}
+.mobile-drawer a:hover{background:rgba(255,255,255,0.05);color:var(--text)}
+.mobile-drawer.open{display:flex}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:7rem 1.25rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 10%,rgba(232,200,122,0.07) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 30% at 20% 90%,rgba(126,184,247,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 80%,rgba(167,139,250,0.06) 0%,transparent 60%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);
+  background:rgba(232,200,122,0.08);
+  border:0.5px solid rgba(232,200,122,0.2);
+  border-radius:100px;padding:5px 14px;
+  margin-bottom:1.5rem;
+  text-align:center;
+}
+.hero-big-emoji{
+  font-size:72px;margin-bottom:1.25rem;line-height:1;
+  animation:floatY 5s ease-in-out infinite;display:block;
+}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,12vw,90px);
+  font-weight:700;line-height:1.05;
+  margin-bottom:1.1rem;
+  color:var(--text);
+}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{
+  font-size:14px;font-weight:300;
+  color:var(--muted2);max-width:480px;line-height:1.85;
+  margin-bottom:2rem;
+}
+.hero-buttons{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#08080f;
+  font-family:'Jost',sans-serif;font-size:13px;font-weight:500;
+  padding:11px 24px;border-radius:100px;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:opacity .2s,transform .2s;
+}
+.btn-primary:hover{opacity:.85;transform:translateY(-2px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--muted2);
+  font-family:'Jost',sans-serif;font-size:13px;
+  padding:11px 24px;border-radius:100px;
+  border:0.5px solid var(--border2);text-decoration:none;cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{
+  display:flex;gap:1.5rem;margin-top:2.5rem;
+  padding-top:1.75rem;
+  border-top:0.5px solid rgba(255,255,255,0.07);
+  flex-wrap:wrap;justify-content:center;
+}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--accent)}
+.hero-stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ══ TOC ══ */
+.toc{
+  max-width:960px;margin:0 auto;
+  padding:1.75rem 1.25rem 0;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.toc-chip{
+  font-size:12px;padding:5px 13px;border-radius:100px;
+  background:var(--card);border:0.5px solid var(--border);
+  color:var(--muted2);text-decoration:none;
+  transition:border-color .2s,color .2s;white-space:nowrap;
+}
+.toc-chip:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ══ SECTION ══ */
+.section{max-width:960px;margin:0 auto;padding:4rem 1.25rem}
+.section-eyebrow{
+  font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.5rem;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,6vw,48px);font-weight:700;
+  line-height:1.15;margin-bottom:0.6rem;
+}
+.section-lead{
+  font-size:14px;color:var(--muted2);line-height:1.8;
+  max-width:540px;margin-bottom:2rem;
+}
+.divider{max-width:960px;margin:0 auto;height:0.5px;background:var(--border)}
+
+/* ══ RAZAS ══ */
+.razas-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:14px;
+}
+.raza-card{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem;
+  position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;
+}
+.raza-card:hover{border-color:rgba(232,200,122,0.35);transform:translateY(-3px)}
+.raza-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  opacity:0;transition:opacity .25s;
+}
+.raza-card:hover::before{opacity:1}
+.raza-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:0.875rem}
+.raza-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(232,200,122,0.08);
+  border:0.5px solid rgba(232,200,122,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;
+}
+.raza-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:var(--text);margin-bottom:2px}
+.raza-origin{font-size:11px;color:var(--muted)}
+.raza-desc{font-size:13px;color:var(--muted2);line-height:1.7;margin-bottom:0.875rem}
+.raza-tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+  font-size:10px;padding:3px 10px;border-radius:100px;
+  background:rgba(126,184,247,0.08);border:0.5px solid rgba(126,184,247,0.18);
+  color:var(--accent2);
+}
+
+/* ══ PERSONALIDAD ══ */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:0.5px solid var(--border)}
+.personality-table{width:100%;border-collapse:collapse;min-width:480px}
+.personality-table th{
+  font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--muted);text-align:left;
+  padding:10px 14px;border-bottom:0.5px solid var(--border);
+  white-space:nowrap;
+}
+.personality-table td{
+  font-size:13px;color:var(--muted2);
+  padding:12px 14px;border-bottom:0.5px solid var(--border);
+  vertical-align:middle;
+}
+.personality-table tr:last-child td{border-bottom:none}
+.personality-table tr:hover td{background:rgba(255,255,255,0.02)}
+.cat-label{display:flex;align-items:center;gap:9px}
+.cat-label-emoji{font-size:20px}
+.cat-label-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--text);white-space:nowrap}
+.bar-wrap{height:6px;background:rgba(255,255,255,0.06);border-radius:100px;width:90px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent2),var(--accent3))}
+.pers-badge{
+  font-size:10px;padding:3px 10px;border-radius:100px;
+  background:rgba(167,139,250,0.1);border:0.5px solid rgba(167,139,250,0.2);
+  color:var(--accent3);white-space:nowrap;
+}
+
+/* ══ CURIOSIDADES ══ */
+.curio-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:13px;
+}
+.curio-card{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:var(--radius);padding:1.25rem;
+  transition:border-color .2s,transform .2s;
+}
+.curio-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.curio-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:700;
+  color:rgba(232,200,122,0.16);line-height:1;margin-bottom:0.4rem;
+}
+.curio-icon{font-size:24px;margin-bottom:0.6rem}
+.curio-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:0.4rem}
+.curio-text{font-size:13px;color:var(--muted2);line-height:1.7}
+
+/* ══ MITOS ══ */
+.mitos-list{display:flex;flex-direction:column;gap:13px}
+.mito-card{
+  background:var(--card);border:0.5px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+}
+.mito-body{display:grid;grid-template-columns:1fr 1fr}
+.mito-side{padding:1.125rem 1.25rem}
+.mito-side.myth{border-right:0.5px solid var(--border);background:rgba(220,60,60,0.04)}
+.mito-side.reality{background:rgba(60,200,120,0.04)}
+.mito-label{
+  font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:0.5rem;display:flex;align-items:center;gap:5px;
+}
+.mito-label.m{color:#e05555}
+.mito-label.r{color:#4cbe84}
+.mito-text{font-size:13px;color:var(--muted2);line-height:1.7}
+
+/* ══ HISTORIA / TIMELINE ══ */
+.timeline{position:relative;padding-left:1.75rem}
+.timeline::before{
+  content:'';position:absolute;left:6px;top:0;bottom:0;
+  width:0.5px;background:var(--border);
+}
+.timeline-item{position:relative;margin-bottom:2.25rem}
+.timeline-item:last-child{margin-bottom:0}
+.timeline-dot{
+  position:absolute;left:-1.75rem;top:4px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--bg3);border:2px solid var(--accent);
+}
+.timeline-year{font-size:11px;font-weight:500;letter-spacing:0.08em;color:var(--accent);margin-bottom:3px}
+.timeline-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-weight:700;color:var(--text);margin-bottom:5px;
+}
+.timeline-emoji{font-size:17px;margin-right:5px}
+.timeline-text{font-size:13px;color:var(--muted2);line-height:1.75}
+
+/* ══ AR BANNER ══ */
+.ar-banner{max-width:960px;margin:0 auto;padding:0 1.25rem}
+.ar-banner-inner{
+  background:var(--bg3);
+  border:0.5px solid rgba(126,184,247,0.2);
+  border-radius:var(--radius);
+  padding:2rem 1.5rem;
+  display:grid;grid-template-columns:1fr auto;
+  gap:1.5rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.ar-banner-inner::before{
+  content:'🥽';position:absolute;right:-10px;bottom:-20px;
+  font-size:110px;opacity:0.05;pointer-events:none;
+}
+.ar-banner-tag{font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:0.4rem}
+.ar-banner-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.ar-banner-text{font-size:13px;color:var(--muted2);line-height:1.75}
+.ar-pills{display:flex;flex-direction:column;gap:7px;min-width:140px}
+.ar-pill{
+  font-size:12px;padding:7px 12px;border-radius:100px;text-align:center;
+  background:rgba(126,184,247,0.08);border:0.5px solid rgba(126,184,247,0.2);
+  color:var(--accent2);white-space:nowrap;
+}
+
+/* ══ FOOTER ══ */
+footer{
+  border-top:0.5px solid var(--border);
+  padding:2rem 1.25rem;
+  max-width:960px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--text)}
+.footer-logo em{color:var(--accent);font-style:normal}
+.footer-meta{font-size:11px;color:var(--muted);line-height:1.8;text-align:right}
+
+/* ══ FADE ══ */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE — MÓVIL (≤ 640px)
+══════════════════════════════════════ */
+@media(max-width:640px){
+  /* Nav */
+  .nav-links{display:none}
+  .nav-badge{display:none}
+  .nav-menu-btn{display:block}
+
+  /* Hero */
+  .hero{padding:6rem 1.1rem 3rem}
+  .hero-big-emoji{font-size:58px}
+  .hero-sub{font-size:13px}
+  .hero-buttons{flex-direction:column;align-items:center;width:100%}
+  .btn-primary,.btn-ghost{width:100%;max-width:300px;justify-content:center}
+  .hero-stats{gap:1.25rem}
+
+  /* TOC chips scroll horizontal */
+  .toc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .toc::-webkit-scrollbar{display:none}
+
+  /* Sections */
+  .section{padding:3rem 1.1rem}
+
+  /* Razas: 1 columna en móvil */
+  .razas-grid{grid-template-columns:1fr}
+
+  /* Curiosidades: 1 columna */
+  .curio-grid{grid-template-columns:1fr}
+
+  /* Mitos: stack vertical */
+  .mito-body{grid-template-columns:1fr}
+  .mito-side.myth{border-right:none;border-bottom:0.5px solid var(--border)}
+
+  /* AR Banner: stack */
+  .ar-banner-inner{grid-template-columns:1fr}
+  .ar-pills{flex-direction:row;flex-wrap:wrap;min-width:unset}
+  .ar-pill{flex:1;min-width:80px}
+
+  /* Footer */
+  footer{flex-direction:column;align-items:flex-start}
+  .footer-meta{text-align:left}
+}
+
+/* ══ TABLET (641–900px) ══ */
+@media(min-width:641px) and (max-width:900px){
+  .nav-links a{padding:5px 9px;font-size:11px}
+  .razas-grid{grid-template-columns:repeat(2,1fr)}
+  .curio-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:3.5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo">🐱 Mundo <em>Felino</em> AR</div>
+  <ul class="nav-links">
+    <li><a href="#razas">Razas</a></li>
+    <li><a href="#personalidad">Personalidad</a></li>
+    <li><a href="#curiosidades">Curiosidades</a></li>
+    <li><a href="#mitos">Mitos</a></li>
+    <li><a href="#historia">Historia</a></li>
+  </ul>
+  <span class="nav-badge">AR · Unidad 3</span>
+  <button class="nav-menu-btn" onclick="toggleMenu()" aria-label="Menú">☰</button>
+</nav>
+
+<!-- Drawer móvil -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#razas" onclick="closeMenu()">🐈 Razas</a>
+  <a href="#personalidad" onclick="closeMenu()">💛 Personalidad</a>
+  <a href="#curiosidades" onclick="closeMenu()">✨ Curiosidades</a>
+  <a href="#mitos" onclick="closeMenu()">⚡ Mitos vs Realidad</a>
+  <a href="#historia" onclick="closeMenu()">📜 Historia</a>
+  <a href="#ar" onclick="closeMenu()">🥽 Realidad Aumentada</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-eyebrow">🎓 Proyecto individual · Realidad Aumentada · Sección A</div>
+  <span class="hero-big-emoji">🐱</span>
+  <h1>Enciclopedia<br/><em>Felina</em></h1>
+  <p class="hero-sub">Una guía visual y moderna sobre las razas de gatos más comunes del mundo — su personalidad, historia, curiosidades y los mitos que rodean a estos fascinantes animales.</p>
+  <div class="hero-buttons">
+    <a href="#razas" class="btn-primary">Explorar razas →</a>
+    <a href="#historia" class="btn-ghost">Ver historia</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">8+</div><div class="hero-stat-label">Razas</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">AR</div><div class="hero-stat-label">Unity & Vuforia</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">5</div><div class="hero-stat-label">Secciones</div></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <a href="#razas" class="toc-chip">🐈 Razas</a>
+  <a href="#personalidad" class="toc-chip">💛 Personalidad</a>
+  <a href="#curiosidades" class="toc-chip">✨ Curiosidades</a>
+  <a href="#mitos" class="toc-chip">⚡ Mitos vs Realidad</a>
+  <a href="#historia" class="toc-chip">📜 Historia</a>
+  <a href="#ar" class="toc-chip">🥽 AR</a>
+</div>
+
+<!-- ══ RAZAS ══ -->
+<div class="divider" style="margin-top:2.5rem"></div>
+<section class="section fade-up" id="razas">
+  <div class="section-eyebrow">🐈 Catálogo felino</div>
+  <h2 class="section-title">Razas de Gatos</h2>
+  <p class="section-lead">Las razas más conocidas y comunes alrededor del mundo, con sus características físicas y de carácter.</p>
+  <div class="razas-grid">
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐱</div><div><div class="raza-name">Gato Persa</div><div class="raza-origin">🌍 Irán · Pelo largo</div></div></div>
+      <p class="raza-desc">Reconocido por su pelaje esponjoso y cara achatada. Muy tranquilo y cariñoso, prefiere ambientes serenos en interiores. Requiere cepillado diario.</p>
+      <div class="raza-tags"><span class="tag">Tranquilo</span><span class="tag">Cariñoso</span><span class="tag">Pelo largo</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐈</div><div><div class="raza-name">Siamés</div><div class="raza-origin">🌏 Tailandia · Pelo corto</div></div></div>
+      <p class="raza-desc">Una de las razas más antiguas y reconocibles. Extremadamente vocal e inteligente. Su coloración en puntos — cara, orejas, patas y cola — lo hace único.</p>
+      <div class="raza-tags"><span class="tag">Social</span><span class="tag">Inteligente</span><span class="tag">Vocal</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐱</div><div><div class="raza-name">Maine Coon</div><div class="raza-origin">🌎 EE.UU. · Pelo largo</div></div></div>
+      <p class="raza-desc">Una de las razas domésticas más grandes del mundo. Amigable y juguetón, convive bien con niños y otras mascotas. Su pelaje denso lo protege del frío.</p>
+      <div class="raza-tags"><span class="tag">Grande</span><span class="tag">Amigable</span><span class="tag">Juguetón</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐈</div><div><div class="raza-name">Ragdoll</div><div class="raza-origin">🌎 EE.UU. · Pelo semilargo</div></div></div>
+      <p class="raza-desc">Famoso por relajarse completamente al ser sostenido. Extremadamente dócil, ideal para familias con niños pequeños y personas tranquilas.</p>
+      <div class="raza-tags"><span class="tag">Dócil</span><span class="tag">Afectuoso</span><span class="tag">Tranquilo</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐱</div><div><div class="raza-name">Bengalí</div><div class="raza-origin">🌎 EE.UU. · Pelo corto</div></div></div>
+      <p class="raza-desc">Cruce entre gato doméstico y leopardo asiático. Pelaje moteado brillante. Altamente activo, curioso y necesita mucha estimulación mental y física.</p>
+      <div class="raza-tags"><span class="tag">Activo</span><span class="tag">Curioso</span><span class="tag">Salvaje</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐈</div><div><div class="raza-name">British Shorthair</div><div class="raza-origin">🇬🇧 Reino Unido · Pelo corto</div></div></div>
+      <p class="raza-desc">Cuerpo compacto y mejillas redondeadas. Independiente pero cariñoso. No requiere tanta atención y es ideal para pisos y apartamentos pequeños.</p>
+      <div class="raza-tags"><span class="tag">Independiente</span><span class="tag">Calmado</span><span class="tag">Robusto</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐱</div><div><div class="raza-name">Sphynx</div><div class="raza-origin">🇨🇦 Canadá · Sin pelo</div></div></div>
+      <p class="raza-desc">El gato sin pelo más conocido. Pese a su apariencia, es extremadamente cariñoso y social. Necesita baños periódicos para cuidar su piel.</p>
+      <div class="raza-tags"><span class="tag">Sin pelo</span><span class="tag">Sociable</span><span class="tag">Extrovertido</span></div>
+    </div>
+    <div class="raza-card">
+      <div class="raza-top"><div class="raza-icon">🐈</div><div><div class="raza-name">Scottish Fold</div><div class="raza-origin">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Escocia · Pelo corto</div></div></div>
+      <p class="raza-desc">Reconocido por sus orejas dobladas hacia adelante. Tranquilo y adaptable, puede vivir en espacios pequeños cómodamente sin problema alguno.</p>
+      <div class="raza-tags"><span class="tag">Orejas dobladas</span><span class="tag">Calmado</span><span class="tag">Adaptable</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PERSONALIDAD ══ -->
+<div class="divider"></div>
+<section class="section fade-up" id="personalidad">
+  <div class="section-eyebrow">💛 Carácter y temperamento</div>
+  <h2 class="section-title">Personalidad por Raza</h2>
+  <p class="section-lead">Comparamos los rasgos principales de cada raza para ayudarte a elegir el compañero felino ideal según tu estilo de vida.</p>
+  <div class="table-wrap">
+    <table class="personality-table">
+      <thead>
+        <tr>
+          <th>Raza</th><th>Energía</th><th>Sociabilidad</th><th>Rasgo</th><th>Ideal para</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐱</span><span class="cat-label-name">Persa</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:20%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:50%"></div></div></td><td><span class="pers-badge">Sereno</span></td><td style="font-size:12px;color:var(--muted)">Personas tranquilas</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐈</span><span class="cat-label-name">Siamés</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:95%"></div></div></td><td><span class="pers-badge">Comunicativo</span></td><td style="font-size:12px;color:var(--muted)">Personas activas</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐱</span><span class="cat-label-name">Maine Coon</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:90%"></div></div></td><td><span class="pers-badge">Juguetón</span></td><td style="font-size:12px;color:var(--muted)">Familias con niños</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐈</span><span class="cat-label-name">Ragdoll</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:30%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:85%"></div></div></td><td><span class="pers-badge">Dócil</span></td><td style="font-size:12px;color:var(--muted)">Familias con bebés</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐱</span><span class="cat-label-name">Bengalí</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:98%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:65%"></div></div></td><td><span class="pers-badge">Salvaje</span></td><td style="font-size:12px;color:var(--muted)">Dueños expertos</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐈</span><span class="cat-label-name">British SH</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:40%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:60%"></div></div></td><td><span class="pers-badge">Independiente</span></td><td style="font-size:12px;color:var(--muted)">Personas que trabajan</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐱</span><span class="cat-label-name">Sphynx</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:75%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:98%"></div></div></td><td><span class="pers-badge">Extrovertido</span></td><td style="font-size:12px;color:var(--muted)">Cualquier hogar</td></tr>
+        <tr><td><div class="cat-label"><span class="cat-label-emoji">🐈</span><span class="cat-label-name">Scottish Fold</span></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:45%"></div></div></td><td><div class="bar-wrap"><div class="bar-fill" style="width:70%"></div></div></td><td><span class="pers-badge">Adaptable</span></td><td style="font-size:12px;color:var(--muted)">Pisos y apartamentos</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══ CURIOSIDADES ══ -->
+<div class="divider"></div>
+<section class="section fade-up" id="curiosidades">
+  <div class="section-eyebrow">✨ Datos fascinantes</div>
+  <h2 class="section-title">Curiosidades Felinas</h2>
+  <p class="section-lead">Los gatos son animales llenos de misterio. Aquí los datos más sorprendentes sobre estos felinos domésticos.</p>
+  <div class="curio-grid">
+    <div class="curio-card"><div class="curio-icon">😴</div><div class="curio-num">01</div><div class="curio-title">Duermen hasta 16 horas al día</div><p class="curio-text">Su cuerpo está diseñado para cazar en explosiones cortas de energía. Necesitan recargar largas horas para estar listos para la próxima cacería.</p></div>
+    <div class="curio-card"><div class="curio-icon">🎵</div><div class="curio-num">02</div><div class="curio-title">El ronroneo cura huesos</div><p class="curio-text">Las vibraciones del ronroneo (25–150 Hz) estimulan la regeneración ósea y muscular. Por eso los gatos raramente sufren fracturas graves al caer.</p></div>
+    <div class="curio-card"><div class="curio-icon">👃</div><div class="curio-num">03</div><div class="curio-title">Su nariz es única como huella dactilar</div><p class="curio-text">El patrón de la nariz de cada gato es completamente único. No existen dos gatos con el mismo diseño nasal en el mundo.</p></div>
+    <div class="curio-card"><div class="curio-icon">🏃</div><div class="curio-num">04</div><div class="curio-title">Corren a 48 km/h</div><p class="curio-text">Un gato doméstico puede alcanzar velocidades de hasta 48 km/h en distancias cortas, superando con facilidad a la mayoría de humanos.</p></div>
+    <div class="curio-card"><div class="curio-icon">🌙</div><div class="curio-num">05</div><div class="curio-title">Ven en casi total oscuridad</div><p class="curio-text">Sus ojos tienen una capa reflectante que amplifica la luz. Pueden ver con apenas 1/6 de la luz que necesita un ser humano para distinguir objetos.</p></div>
+    <div class="curio-card"><div class="curio-icon">🗣️</div><div class="curio-num">06</div><div class="curio-title">El maullido es solo para humanos</div><p class="curio-text">Los gatos adultos casi no se maúllan entre sí. Desarrollaron el maullido específicamente como forma de comunicarse con las personas.</p></div>
+    <div class="curio-card"><div class="curio-icon">🐾</div><div class="curio-num">07</div><div class="curio-title">Caminan como jirafas y camellos</div><p class="curio-text">Mueven ambas patas del mismo lado simultáneamente, igual que jirafas y camellos. Esta forma de caminar es muy rara entre los mamíferos.</p></div>
+    <div class="curio-card"><div class="curio-icon">🌡️</div><div class="curio-num">08</div><div class="curio-title">Su temperatura normal es más alta</div><p class="curio-text">La temperatura corporal normal de un gato es entre 38°C y 39.2°C, notablemente más alta que la temperatura humana de 37°C.</p></div>
+    <div class="curio-card"><div class="curio-icon">💧</div><div class="curio-num">09</div><div class="curio-title">Beben agua de manera única</div><p class="curio-text">Curvan la lengua hacia atrás para formar una columna de agua y la atrapan con la mandíbula. La punta de su lengua toca el agua sin sumergirla.</p></div>
+  </div>
+</section>
+
+<!-- ══ MITOS ══ -->
+<div class="divider"></div>
+<section class="section fade-up" id="mitos">
+  <div class="section-eyebrow">⚡ Desmitificando creencias</div>
+  <h2 class="section-title">Mitos vs Realidad</h2>
+  <p class="section-lead">Existen muchas creencias populares sobre los gatos. Aquí separamos la ficción de la verdad con evidencia real.</p>
+  <div class="mitos-list">
+    <div class="mito-card"><div class="mito-body"><div class="mito-side myth"><div class="mito-label m">❌ Mito</div><p class="mito-text">Los gatos negros dan mala suerte y están asociados con la brujería y lo oscuro.</p></div><div class="mito-side reality"><div class="mito-label r">✅ Realidad</div><p class="mito-text">No existe evidencia científica. En Japón y Escocia los gatos negros son símbolo de buena suerte y prosperidad.</p></div></div></div>
+    <div class="mito-card"><div class="mito-body"><div class="mito-side myth"><div class="mito-label m">❌ Mito</div><p class="mito-text">Los gatos siempre caen de pie sin importar la altura ni las circunstancias.</p></div><div class="mito-side reality"><div class="mito-label r">✅ Realidad</div><p class="mito-text">Tienen excelentes reflejos, pero pueden lesionarse en caídas de muy baja altura (sin tiempo de girar) o alturas extremas.</p></div></div></div>
+    <div class="mito-card"><div class="mito-body"><div class="mito-side myth"><div class="mito-label m">❌ Mito</div><p class="mito-text">Los gatos son solitarios e indiferentes a sus dueños. No generan vínculo afectivo real.</p></div><div class="mito-side reality"><div class="mito-label r">✅ Realidad</div><p class="mito-text">Estudios de la Universidad de Oregon demostraron que los gatos prefieren la interacción humana incluso por encima de la comida.</p></div></div></div>
+    <div class="mito-card"><div class="mito-body"><div class="mito-side myth"><div class="mito-label m">❌ Mito</div><p class="mito-text">Los gatos tienen 7 vidas y pueden sobrevivir situaciones que matarían a cualquier animal.</p></div><div class="mito-side reality"><div class="mito-label r">✅ Realidad</div><p class="mito-text">Este mito nació por su agilidad y reflejos. Son resistentes, pero vulnerables como cualquier animal y necesitan cuidados veterinarios.</p></div></div></div>
+    <div class="mito-card"><div class="mito-body"><div class="mito-side myth"><div class="mito-label m">❌ Mito</div><p class="mito-text">Los gatos y perros son enemigos naturales que nunca pueden convivir en paz.</p></div><div class="mito-side reality"><div class="mito-label r">✅ Realidad</div><p class="mito-text">Con una introducción adecuada desde temprana edad, gatos y perros pueden convivir e incluso desarrollar amistades muy cercanas.</p></div></div></div>
+    <div class="mito-card"><div class="mito-body"><div class="mito-side myth"><div class="mito-label m">❌ Mito</div><p class="mito-text">Los gatos ven el mundo en blanco y negro, sin percibir ningún color.</p></div><div class="mito-side reality"><div class="mito-label r">✅ Realidad</div><p class="mito-text">Sí perciben colores, principalmente azules y verdes. Su visión de color es limitada comparada a la humana, pero no es monocromática.</p></div></div></div>
+  </div>
+</section>
+
+<!-- ══ HISTORIA ══ -->
+<div class="divider"></div>
+<section class="section fade-up" id="historia">
+  <div class="section-eyebrow">📜 A través del tiempo</div>
+  <h2 class="section-title">Historia de los Gatos</h2>
+  <p class="section-lead">De predadores del desierto a compañeros de millones: la fascinante historia de la relación entre humanos y gatos.</p>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">~10,000 A.C.</div><div class="timeline-title"><span class="timeline-emoji">🌾</span>El inicio de la domesticación</div><p class="timeline-text">Con el surgimiento de la agricultura en el Creciente Fértil, los humanos almacenaban grano. Esto atrajo ratones, que a su vez atrajeron al Felis silvestris lybica. Los humanos toleraron su presencia por ser cazadores naturales, iniciando una convivencia mutualmente beneficiosa.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">~3,000 A.C.</div><div class="timeline-title"><span class="timeline-emoji">🏺</span>Dioses en el Antiguo Egipto</div><p class="timeline-text">Los gatos alcanzaron estatus divino en Egipto. La diosa Bastet era representada como una mujer con cabeza de gato. Matar a un gato era considerado un crimen grave. Cuando un gato doméstico moría, la familia lo momificaba con honores especiales.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">Siglo I A.C.</div><div class="timeline-title"><span class="timeline-emoji">⚓</span>Expansión por el mundo</div><p class="timeline-text">Los gatos viajaron en barcos griegos y romanos para controlar las plagas de roedores que dañaban los alimentos. Las rutas comerciales fueron el principal medio de expansión de los gatos domésticos por Europa y Asia.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">Edad Media (s. XIII)</div><div class="timeline-title"><span class="timeline-emoji">🌑</span>La persecución en Europa</div><p class="timeline-text">Los gatos negros fueron asociados con la brujería bajo la Inquisición. Su masacre contribuyó indirectamente a la expansión de la Peste Negra (1347): sin gatos, los ratones portadores de la bacteria se multiplicaron sin control.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1871</div><div class="timeline-title"><span class="timeline-emoji">🏆</span>La primera exposición felina</div><p class="timeline-text">Harrison Weir organizó la primera exposición de gatos del mundo en el Crystal Palace de Londres, con más de 170 felinos. Este evento marcó el inicio de la cría selectiva y la creación de estándares de raza oficiales.</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">Siglo XXI</div><div class="timeline-title"><span class="timeline-emoji">🌐</span>Los gatos conquistan internet</div><p class="timeline-text">De Nyan Cat a Grumpy Cat, los memes felinos son un fenómeno global. Hoy existen más de 600 millones de gatos domésticos en el mundo, siendo la segunda mascota más popular en casi todos los países.</p></div>
+  </div>
+</section>
+
+<!-- ══ AR BANNER ══ -->
+<div class="divider"></div>
+<div style="padding:3.5rem 0 0"></div>
+<div class="ar-banner" id="ar">
+  <div class="ar-banner-inner fade-up">
+    <div>
+      <div class="ar-banner-tag">🥽 Realidad Aumentada · Unity &amp; Vuforia</div>
+      <h3 class="ar-banner-title">Experiencia AR del Proyecto</h3>
+      <p class="ar-banner-text">Este sitio es la base web del proyecto final de Realidad Aumentada (Sección A). Mediante Unity y Vuforia se desarrollarán modelos 3D interactivos de cada raza felina que se superponen sobre marcadores físicos, creando una experiencia educativa inmersiva accesible desde cualquier dispositivo con cámara.</p>
+    </div>
+    <div class="ar-pills">
+      <div class="ar-pill">🎮 Unity</div>
+      <div class="ar-pill">📷 Vuforia</div>
+      <div class="ar-pill">🐾 Modelos 3D</div>
+      <div class="ar-pill">📱 AR Móvil</div>
+      <div class="ar-pill">🎓 Educativo</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div style="height:2rem"></div>
+<div style="max-width:960px;margin:0 auto;height:0.5px;background:var(--border)"></div>
+<footer>
+  <div class="footer-logo">🐱 Mundo <em>Felino</em> AR</div>
+  <div class="footer-meta">
+    Proyecto individual · Realidad Aumentada · Sección A<br/>
+    Unidad 3 · Preparación del ecosistema
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileDrawer').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileDrawer').classList.remove('open');
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
